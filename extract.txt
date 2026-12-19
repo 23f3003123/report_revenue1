@@ -1,12 +1,24 @@
-Reproducible extraction instructions
+How the values were collected (manual, no script needed)
 
-1. Open the assigned "Daily revenue" chart and note the Assignment ID.
-2. For each date button D01 to D12, click it and take a screenshot showing
-   the date label and the USD value (the value is drawn as an image).
-3. Give the screenshots to an AI assistant (Claude) with this instruction:
-   "For each screenshot, read the date code and the exact USD value shown
-   below the buttons. Do not estimate from the axis. Return JSON with keys
-   'assignment' and 'values' (date code -> integer)."
-4. Check each value by eye against its screenshot and against the point's
-   approximate height on the chart.
-5. Save the result as report.json.
+1. Open the assigned chart. Note the Assignment ID shown on the page:
+   7f6b00957b57f2a79f1442f4
+2. The chart shows 4 dates at a time. Use the "Date range (zoom)" dropdown
+   to switch between the three ranges: D01-D04, D05-D08, D09-D12.
+3. In each range, click each date button below the chart (for example D01).
+   The selected point is highlighted and the exact value appears at the
+   bottom, in the format "D01 · USD 44524".
+4. Do not estimate from the axis; read the number in the box. The value is a
+   whole-dollar integer.
+5. Record all 12 values in report.json in this form:
+   {"assignment":"<ID from the chart>","values":{"D01":<int>, ..., "D12":<int>}}
+6. Commit report.json, README.md and extract.txt together, then copy the
+   GitHub permalink to report.json that contains the full commit ID (press
+   "y" on the file page), not a branch name.
+
+Values found:
+D01=44524, D02=22691, D03=39496, D04=52936,
+D05=84981, D06=99132, D07=60013, D08=42227,
+D09=31787, D10=32411, D11=76156, D12=62536
+
+Note: the digit boxes use a small pixel font, so each value was checked
+against the position of its dot on the chart.
